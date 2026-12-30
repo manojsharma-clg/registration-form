@@ -1,0 +1,14 @@
+{
+  "name": "aura-registration-form",
+  "version": "1.0.0",
+  "description": "An attractive, full-stack registration form built with zero-dependency Node.js, ready for Render deployment.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
