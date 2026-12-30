@@ -1,7 +1,7 @@
 {
-  "name": "aura-registration-form",
+  "name": "student-registration-form",
   "version": "1.0.0",
-  "description": "An attractive, full-stack registration form built with zero-dependency Node.js, ready for Render deployment.",
+  "description": "Simple, complete student registration form with Node.js backend, ready to host on Render.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

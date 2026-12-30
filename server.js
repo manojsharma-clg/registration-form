@@ -10,7 +10,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'registrations.json');
-const MAX_BODY_BYTES = 64 * 1024;
+const MAX_BODY_BYTES = 128 * 1024;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -21,21 +21,54 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2',
 };
 
-const ALLOWED_ROLES = new Set(['Developer', 'Designer', 'Student', 'Founder', 'Other']);
-const ALLOWED_INTERESTS = new Set([
-  'Web Dev',
-  'UI/UX Design',
-  'AI & ML',
-  'Cloud',
-  'Mobile Apps',
-  'Open Source',
-  'Product',
-  'Security',
+const ALLOWED_GENDERS = new Set(['Male', 'Female', 'Other', 'Prefer not to say']);
+const ALLOWED_BLOOD = new Set(['', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']);
+const ALLOWED_CATEGORIES = new Set(['General', 'OBC', 'SC', 'ST', 'EWS', 'Other']);
+const ALLOWED_COURSES = new Set([
+  'B.Tech',
+  'BCA',
+  'B.Sc',
+  'BBA',
+  'B.Com',
+  'B.A',
+  'M.Tech',
+  'MCA',
+  'M.Sc',
+  'MBA',
+  'Diploma',
+  'Other',
+]);
+const ALLOWED_SEMESTERS = new Set([
+  '1st Semester',
+  '2nd Semester',
+  '3rd Semester',
+  '4th Semester',
+  '5th Semester',
+  '6th Semester',
+  '7th Semester',
+  '8th Semester',
+]);
+const ALLOWED_ADMISSION_MODES = new Set([
+  'Regular',
+  'Lateral Entry',
+  'Transfer',
+  'Management',
+  'Scholarship',
+]);
+const ALLOWED_ACCOMMODATION = new Set(['Day Scholar', 'Hostel']);
+const ALLOWED_TRANSPORT = new Set(['No', 'Yes']);
+const ALLOWED_ACTIVITIES = new Set([
+  'Coding Club',
+  'Sports',
+  'Music & Dance',
+  'Debate',
+  'Robotics',
+  'Photography',
+  'NSS / Volunteering',
+  'Drama',
 ]);
 
 function ensureDataStore() {
@@ -65,30 +98,14 @@ function saveRegistrations(records) {
   fs.renameSync(tempFile, DATA_FILE);
 }
 
-function hashPassword(password) {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const hash = crypto.scryptSync(password, salt, 64).toString('hex');
-  return `${salt}:${hash}`;
+function generateApplicationId() {
+  const year = new Date().getFullYear();
+  const num = crypto.randomInt(1000, 9999);
+  return `STU-${year}-${num}`;
 }
 
-function generateRegistrationId() {
-  const bytes = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `AUR-${bytes}`;
-}
-
-function sanitizeRecord(record) {
-  return {
-    id: record.id,
-    fullName: record.fullName,
-    email: record.email,
-    phone: record.phone || '',
-    dateOfBirth: record.dateOfBirth || '',
-    role: record.role,
-    username: record.username,
-    interests: Array.isArray(record.interests) ? record.interests : [],
-    newsletter: Boolean(record.newsletter),
-    createdAt: record.createdAt,
-  };
+function str(value, maxLen = 200) {
+  return typeof value === 'string' ? value.trim().slice(0, maxLen) : '';
 }
 
 function setSecurityHeaders(res) {
@@ -140,82 +157,156 @@ function readJsonBody(req) {
   });
 }
 
-function validateRegistration(input, existingRecords) {
+function validateStudent(input, existingRecords) {
   const errors = {};
 
-  const fullName = typeof input.fullName === 'string' ? input.fullName.trim() : '';
-  const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
-  const phone = typeof input.phone === 'string' ? input.phone.trim() : '';
-  const dateOfBirth = typeof input.dateOfBirth === 'string' ? input.dateOfBirth.trim() : '';
-  const role = typeof input.role === 'string' ? input.role.trim() : '';
-  const username = typeof input.username === 'string' ? input.username.trim().toLowerCase() : '';
-  const password = typeof input.password === 'string' ? input.password : '';
-  const confirmPassword = typeof input.confirmPassword === 'string' ? input.confirmPassword : '';
-  const interests = Array.isArray(input.interests)
-    ? [...new Set(input.interests.filter((item) => typeof item === 'string' && ALLOWED_INTERESTS.has(item)))]
+  // Personal
+  const firstName = str(input.firstName, 50);
+  const middleName = str(input.middleName, 50);
+  const lastName = str(input.lastName, 50);
+  const dob = str(input.dob, 20);
+  const gender = str(input.gender, 30);
+  const bloodGroup = str(input.bloodGroup, 10);
+  const category = str(input.category, 20);
+  const nationality = str(input.nationality, 50);
+  const idNumber = str(input.idNumber, 30);
+
+  // Contact & Address
+  const email = str(input.email, 120).toLowerCase();
+  const phone = str(input.phone, 20);
+  const altPhone = str(input.altPhone, 20);
+  const address = str(input.address, 250);
+  const city = str(input.city, 60);
+  const state = str(input.state, 60);
+  const pinCode = str(input.pinCode, 12);
+
+  // Academic
+  const institute = str(input.institute, 120);
+  const course = str(input.course, 30);
+  const branch = str(input.branch, 80);
+  const semester = str(input.semester, 25);
+  const rollNumber = str(input.rollNumber, 40).toUpperCase();
+  const admissionMode = str(input.admissionMode, 30);
+  const tenthBoard = str(input.tenthBoard, 60);
+  const tenthScore = str(input.tenthScore, 15);
+  const twelfthBoard = str(input.twelfthBoard, 60);
+  const twelfthScore = str(input.twelfthScore, 15);
+  const passingYear = str(input.passingYear, 6);
+
+  // Guardian
+  const guardianName = str(input.guardianName, 80);
+  const guardianOccupation = str(input.guardianOccupation, 60);
+  const motherName = str(input.motherName, 80);
+  const guardianPhone = str(input.guardianPhone, 20);
+  const guardianEmail = str(input.guardianEmail, 120).toLowerCase();
+
+  // Campus Preferences
+  const accommodation = str(input.accommodation, 20);
+  const transport = str(input.transport, 10);
+  const activities = Array.isArray(input.activities)
+    ? [...new Set(input.activities.filter((a) => typeof a === 'string' && ALLOWED_ACTIVITIES.has(a)))]
     : [];
-  const termsAccepted = input.termsAccepted === true;
-  const newsletter = input.newsletter === true;
+  const medicalNotes = str(input.medicalNotes, 300);
+  const bio = str(input.bio, 400);
+  const declaration = input.declaration === true;
 
-  if (fullName.length < 2 || fullName.length > 80) {
-    errors.fullName = 'Please enter your full name (2–80 characters).';
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phoneRe = /^[+\d\s\-()]{7,18}$/;
+
+  if (firstName.length < 2) errors.firstName = 'Enter first name.';
+  if (lastName.length < 1) errors.lastName = 'Enter last name.';
+
+  if (!dob) {
+    errors.dob = 'Select date of birth.';
+  } else {
+    const ts = Date.parse(dob);
+    if (Number.isNaN(ts) || ts > Date.now()) errors.dob = 'Enter a valid past date.';
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  if (!emailPattern.test(email) || email.length > 120) {
-    errors.email = 'Please enter a valid email address.';
+  if (!ALLOWED_GENDERS.has(gender)) errors.gender = 'Select gender.';
+  if (!ALLOWED_BLOOD.has(bloodGroup)) errors.bloodGroup = 'Select a valid blood group.';
+  if (!ALLOWED_CATEGORIES.has(category)) errors.category = 'Select category.';
+  if (nationality.length < 2) errors.nationality = 'Enter nationality.';
+
+  if (!emailRe.test(email)) {
+    errors.email = 'Enter a valid email address.';
   } else if (existingRecords.some((r) => r.email === email)) {
-    errors.email = 'An account with this email is already registered.';
+    errors.email = 'This email is already registered.';
   }
 
-  if (phone && !/^[+\d\s\-()]{7,22}$/.test(phone)) {
-    errors.phone = 'Please enter a valid phone number.';
-  }
+  if (!phoneRe.test(phone)) errors.phone = 'Enter a valid mobile number.';
+  if (altPhone && !phoneRe.test(altPhone)) errors.altPhone = 'Enter a valid phone number.';
+  if (address.length < 5) errors.address = 'Enter full street address.';
+  if (city.length < 2) errors.city = 'Enter city.';
+  if (state.length < 2) errors.state = 'Enter state.';
+  if (!/^\d{4,10}$/.test(pinCode)) errors.pinCode = 'Enter a valid PIN / postal code.';
 
-  if (dateOfBirth) {
-    const parsedDate = Date.parse(dateOfBirth);
-    if (Number.isNaN(parsedDate) || parsedDate > Date.now()) {
-      errors.dateOfBirth = 'Please enter a valid past date of birth.';
-    }
+  if (institute.length < 2) errors.institute = 'Enter college / university name.';
+  if (!ALLOWED_COURSES.has(course)) errors.course = 'Select a course.';
+  if (branch.length < 2) errors.branch = 'Enter branch or specialization.';
+  if (!ALLOWED_SEMESTERS.has(semester)) errors.semester = 'Select semester.';
+  if (rollNumber && existingRecords.some((r) => r.rollNumber && r.rollNumber === rollNumber)) {
+    errors.rollNumber = 'This roll number is already registered.';
   }
+  if (!ALLOWED_ADMISSION_MODES.has(admissionMode)) errors.admissionMode = 'Select admission mode.';
+  if (!tenthBoard) errors.tenthBoard = 'Enter 10th board name.';
+  if (!tenthScore) errors.tenthScore = 'Enter 10th % or CGPA.';
+  if (!twelfthBoard) errors.twelfthBoard = 'Enter 12th / diploma board.';
+  if (!twelfthScore) errors.twelfthScore = 'Enter 12th / diploma % or CGPA.';
+  if (!/^(20\d{2}|19\d{2})$/.test(passingYear)) errors.passingYear = 'Enter valid 4-digit year.';
 
-  if (!ALLOWED_ROLES.has(role)) {
-    errors.role = 'Please select a role.';
-  }
+  if (guardianName.length < 2) errors.guardianName = "Enter father's / guardian's name.";
+  if (!phoneRe.test(guardianPhone)) errors.guardianPhone = 'Enter a valid guardian phone number.';
+  if (guardianEmail && !emailRe.test(guardianEmail)) errors.guardianEmail = 'Enter a valid email.';
 
-  const usernamePattern = /^[a-z0-9._-]{3,24}$/;
-  if (!usernamePattern.test(username)) {
-    errors.username = 'Username must be 3–24 characters (letters, numbers, ., _, -).';
-  } else if (existingRecords.some((r) => r.username === username)) {
-    errors.username = 'That username is already taken.';
-  }
+  if (!ALLOWED_ACCOMMODATION.has(accommodation)) errors.accommodation = 'Select accommodation type.';
+  if (!ALLOWED_TRANSPORT.has(transport)) errors.transport = 'Select transport option.';
 
-  if (password.length < 8) {
-    errors.password = 'Password must be at least 8 characters.';
-  } else if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password)) {
-    errors.password = 'Password must include uppercase, lowercase, and a number.';
-  }
+  if (!declaration) errors.declaration = 'Please confirm the declaration before submitting.';
 
-  if (password !== confirmPassword) {
-    errors.confirmPassword = 'Passwords do not match.';
-  }
-
-  if (!termsAccepted) {
-    errors.termsAccepted = 'You must accept the terms to register.';
-  }
+  const fullName = [firstName, middleName, lastName].filter(Boolean).join(' ');
 
   return {
     errors,
     data: {
+      firstName,
+      middleName,
+      lastName,
       fullName,
+      dob,
+      gender,
+      bloodGroup,
+      category,
+      nationality,
+      idNumber,
       email,
       phone,
-      dateOfBirth,
-      role,
-      username,
-      password,
-      interests,
-      newsletter,
+      altPhone,
+      address,
+      city,
+      state,
+      pinCode,
+      institute,
+      course,
+      branch,
+      semester,
+      rollNumber,
+      admissionMode,
+      tenthBoard,
+      tenthScore,
+      twelfthBoard,
+      twelfthScore,
+      passingYear,
+      guardianName,
+      guardianOccupation,
+      motherName,
+      guardianPhone,
+      guardianEmail,
+      accommodation,
+      transport,
+      activities,
+      medicalNotes,
+      bio,
     },
   };
 }
@@ -250,7 +341,6 @@ function serveStaticFile(req, res, pathname) {
 
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const cacheControl = ext === '.html' ? 'no-cache' : 'public, max-age=3600';
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
@@ -262,7 +352,7 @@ function serveStaticFile(req, res, pathname) {
     res.writeHead(200, {
       'Content-Type': contentType,
       'Content-Length': data.length,
-      'Cache-Control': cacheControl,
+      'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600',
     });
     if (req.method === 'HEAD') {
       res.end();
@@ -285,61 +375,50 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  if (pathname === '/api/check-username' && req.method === 'GET') {
-    const raw = (url.searchParams.get('username') || '').trim().toLowerCase();
-    if (!/^[a-z0-9._-]{3,24}$/.test(raw)) {
-      return sendJson(res, 200, { available: false, valid: false });
-    }
-    const records = loadRegistrations();
-    const taken = records.some((r) => r.username === raw);
-    return sendJson(res, 200, { available: !taken, valid: true });
-  }
-
   if (pathname === '/api/registrations' && req.method === 'GET') {
     const records = loadRegistrations();
-    const items = records.slice().reverse().map(sanitizeRecord);
-    return sendJson(res, 200, { count: items.length, registrations: items });
+    return sendJson(res, 200, {
+      count: records.length,
+      registrations: records.slice().reverse(),
+    });
   }
 
   if (pathname === '/api/register' && req.method === 'POST') {
     try {
       const body = await readJsonBody(req);
       const records = loadRegistrations();
-      const { errors, data } = validateRegistration(body, records);
+      const { errors, data } = validateStudent(body, records);
 
       if (Object.keys(errors).length > 0) {
         return sendJson(res, 400, {
-          message: 'Please fix the highlighted fields.',
+          message: 'Please check the highlighted fields and try again.',
           errors,
         });
       }
 
-      const newRecord = {
-        id: generateRegistrationId(),
-        fullName: data.fullName,
-        email: data.email,
-        phone: data.phone,
-        dateOfBirth: data.dateOfBirth,
-        role: data.role,
-        username: data.username,
-        passwordHash: hashPassword(data.password),
-        interests: data.interests,
-        newsletter: data.newsletter,
-        createdAt: new Date().toISOString(),
+      let id = generateApplicationId();
+      while (records.some((r) => r.id === id)) {
+        id = generateApplicationId();
+      }
+
+      const record = {
+        id,
+        ...data,
+        submittedAt: new Date().toISOString(),
       };
 
-      records.push(newRecord);
+      records.push(record);
       saveRegistrations(records);
 
       return sendJson(res, 201, {
-        message: 'Registration successful!',
-        registration: sanitizeRecord(newRecord),
+        message: 'Student registration submitted successfully.',
+        registration: record,
         totalCount: records.length,
       });
     } catch (err) {
       const status = err.statusCode || 500;
       return sendJson(res, status, {
-        message: status === 500 ? 'Something went wrong on the server.' : err.message,
+        message: status === 500 ? 'Server error. Please try again.' : err.message,
       });
     }
   }
@@ -358,5 +437,5 @@ const server = http.createServer(async (req, res) => {
 ensureDataStore();
 
 server.listen(PORT, HOST, () => {
-  console.log(`Aura Registration server running at http://localhost:${PORT}`);
+  console.log(`Student Registration Portal running at http://localhost:${PORT}`);
 });

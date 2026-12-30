@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: aura-registration-form
+    name: student-registration-form
     runtime: node
     plan: free
     buildCommand: npm install

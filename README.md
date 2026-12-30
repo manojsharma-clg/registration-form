@@ -1,22 +1,22 @@
-# Aura Registration Form
+# Student Registration Form
 
-A modern, responsive, two-step registration form with a zero-dependency Node.js backend, ready to deploy to [Render](https://render.com).
+A clean, straightforward Student Registration Portal built with HTML, CSS, vanilla JavaScript, and a zero-dependency Node.js backend.
 
-## Features
+## What It Collects
 
-- Split-screen editorial design with ambient animated glow and **Light / Dark theme toggle**
-- Two-step progressive registration flow with animated stepper and keyboard navigation
-- Real-time client-side **and** server-side validation
-- Live username availability check (`GET /api/check-username`)
-- Animated password strength meter with live requirement indicators
-- Salted `crypto.scrypt` password hashing (plain-text passwords are never stored)
-- Personalized **Digital Member Pass** with print support and confetti burst on signup
-- Slide-over **Registered Members** drawer reading live from `GET /api/registrations`
+1. **Personal Details** — Name, DOB, gender, blood group, category, nationality, Govt. ID (optional)
+2. **Contact & Address** — Student email, mobile & alternate phone, full address, city, state, PIN code
+3. **Academic Information** — Institute, course, branch, semester, roll number, admission mode, 10th & 12th/diploma board and marks, passing year
+4. **Parent / Guardian Details** — Father's/guardian's name, occupation, mother's name, emergency phone, guardian email
+5. **Campus Preferences & Declaration** — Accommodation (Day Scholar / Hostel), transport, clubs/activities, medical notes, bio, declaration checkbox
+
+Also includes:
+- Printable **Acknowledgement Slip** with unique Application ID (`STU-2026-XXXX`)
+- **Submitted Forms** modal table with search (`GET /api/registrations`)
+- Duplicate email & roll number checks
 - Health check endpoint at `GET /healthz` for Render
 
 ## Run Locally
-
-Requires Node.js 18+ (no `npm install` needed):
 
 ```bash
 npm start
@@ -24,29 +24,8 @@ npm start
 
 Open `http://localhost:3000`.
 
-## Deploy to Render
+## Deploy on Render
 
-### Option 1: Render Blueprint (Recommended)
+Push this repo to GitHub, then go to [dashboard.render.com](https://dashboard.render.com) → **New +** → **Blueprint** and select the repo. Render uses `render.yaml` automatically.
 
-1. Create a new GitHub repository and push this folder:
-   ```bash
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git branch -M main
-   git push -u origin main
-   ```
-2. Go to [Render Dashboard](https://dashboard.render.com) → **New +** → **Blueprint**.
-3. Connect your repository — Render automatically detects `render.yaml` and deploys the service.
-
-### Option 2: Manual Web Service
-
-1. Push this project to GitHub.
-2. In Render Dashboard → **New +** → **Web Service** → select your repo.
-3. Configure:
-   - **Runtime**: `Node`
-   - **Build Command**: `npm install`
-   - **Start Command**: `node server.js`
-   - **Health Check Path**: `/healthz`
-   - **Environment Variable**: `NODE_VERSION = 22`
-4. Click **Create Web Service**.
-
-> **Note:** Render's free tier uses an ephemeral filesystem, so `data/registrations.json` resets whenever the service restarts or redeploys. For permanent production storage, connect a Render PostgreSQL database or persistent disk. Also restrict `GET /api/registrations` behind authentication before collecting real user data.
+> Note: Render's free tier uses ephemeral disk storage, so `data/registrations.json` resets on restart or redeploy. For real long-term storage, connect a database such as Render Postgres and restrict `GET /api/registrations` with authentication.

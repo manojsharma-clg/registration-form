@@ -1,406 +1,436 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura — Create Your Account</title>
-  <meta name="description" content="Create your Aura account with our modern, accessible registration portal." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff6b4a'/%3E%3Cstop offset='100%25' stop-color='%232dd4bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23fff'/%3E%3C/svg%3E" />
+  <title>Student Registration Form</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="page-shell">
-    <!-- Left Editorial Showcase Panel -->
-    <aside class="showcase" aria-label="Aura community overview">
-      <div class="showcase-bg" aria-hidden="true">
-        <div class="orb orb-coral"></div>
-        <div class="orb orb-teal"></div>
-        <div class="orb orb-amber"></div>
-        <div class="grid-overlay"></div>
-      </div>
-
-      <div class="showcase-inner">
-        <header class="brand-row">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="8" stroke="url(#brandGrad)" stroke-width="2.6" />
-              <circle cx="12" cy="12" r="2.6" fill="#ffffff" />
-              <defs>
-                <linearGradient id="brandGrad" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#ff7a59" />
-                  <stop offset="1" stop-color="#2dd4bf" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span class="brand-name">aura</span>
-          <span class="live-pill">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span id="memberCountLabel">Open Registration</span>
-          </span>
-        </header>
-
-        <div class="hero-copy">
-          <p class="eyebrow">2026 Member Access</p>
-          <h1>Design, build, and launch with people who care.</h1>
-          <p class="hero-sub">
-            Reserve your spot in under a minute. Get an instant digital member pass, curated tracks, and early access to upcoming sessions.
-          </p>
-        </div>
-
-        <ul class="feature-list">
-          <li>
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <div>
-              <strong>Secure by default</strong>
-              <span>Salted scrypt password hashing &amp; server-side validation.</span>
-            </div>
-          </li>
-          <li>
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </span>
-            <div>
-              <strong>Instant member pass</strong>
-              <span>Receive a unique pass ID immediately upon signup.</span>
-            </div>
-          </li>
-          <li>
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </span>
-            <div>
-              <strong>Takes less than 60 seconds</strong>
-              <span>Two focused steps with real-time feedback along the way.</span>
-            </div>
-          </li>
-        </ul>
-
-        <div class="testimonial-card">
-          <div class="stats-row">
-            <div class="stat">
-              <span class="stat-val" id="heroTotalMembers">0</span>
-              <span class="stat-label">Registered here</span>
-            </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat">
-              <span class="stat-val">99.9%</span>
-              <span class="stat-label">Uptime SLA</span>
-            </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat">
-              <span class="stat-val">&lt;1m</span>
-              <span class="stat-label">Avg. signup</span>
-            </div>
-          </div>
-          <p class="quote">&ldquo;Effortless onboarding — the cleanest registration experience I&rsquo;ve used all year.&rdquo;</p>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Right Form Panel -->
-    <main class="form-panel">
-      <div class="top-toolbar">
-        <button type="button" class="toolbar-btn" id="openMembersBtn" aria-haspopup="dialog" aria-controls="membersDrawer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Members</span>
-          <span class="count-badge" id="membersBadge">0</span>
-        </button>
-
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to dark theme" title="Toggle theme">
-          <svg class="sun-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="moon-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-      </div>
-
-      <div class="form-wrapper">
-        <!-- Registration Form View -->
-        <section id="formCard" class="form-card" aria-labelledby="formHeading">
-          <div class="card-header">
-            <h2 id="formHeading">Create your account</h2>
-            <p class="card-sub">Fill in your details below to receive your Aura member pass.</p>
-          </div>
-
-          <!-- Progress Stepper -->
-          <div class="stepper" role="tablist" aria-label="Registration steps">
-            <button type="button" class="step-item active" id="stepTab1" role="tab" aria-selected="true" data-step="1">
-              <span class="step-circle">1</span>
-              <span class="step-label">Personal</span>
-            </button>
-            <div class="step-track" aria-hidden="true">
-              <div class="step-track-fill" id="stepProgressFill"></div>
-            </div>
-            <button type="button" class="step-item" id="stepTab2" role="tab" aria-selected="false" data-step="2">
-              <span class="step-circle">2</span>
-              <span class="step-label">Account</span>
-            </button>
-          </div>
-
-          <div id="formAlert" class="form-alert hidden" role="alert" aria-live="polite"></div>
-
-          <form id="registrationForm" novalidate>
-            <!-- Step 1: Personal Details -->
-            <div class="form-step active" id="step1" data-step="1">
-              <div class="field-group">
-                <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
-                <div class="input-wrap">
-                  <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  <input id="fullName" name="fullName" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name" required maxlength="80" aria-describedby="fullNameError" />
-                </div>
-                <p class="field-error" id="fullNameError" role="alert"></p>
-              </div>
-
-              <div class="field-group">
-                <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
-                <div class="input-wrap">
-                  <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="120" aria-describedby="emailError" />
-                </div>
-                <p class="field-error" id="emailError" role="alert"></p>
-              </div>
-
-              <div class="field-row">
-                <div class="field-group">
-                  <label for="phone">Phone <span class="opt">Optional</span></label>
-                  <div class="input-wrap">
-                    <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" maxlength="22" aria-describedby="phoneError" />
-                  </div>
-                  <p class="field-error" id="phoneError" role="alert"></p>
-                </div>
-
-                <div class="field-group">
-                  <label for="dateOfBirth">Date of birth <span class="opt">Optional</span></label>
-                  <div class="input-wrap">
-                    <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                    <input id="dateOfBirth" name="dateOfBirth" type="date" aria-describedby="dateOfBirthError" />
-                  </div>
-                  <p class="field-error" id="dateOfBirthError" role="alert"></p>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <span class="label-text">Which best describes you? <span class="req" aria-hidden="true">*</span></span>
-                <div class="role-grid" role="radiogroup" aria-label="Role">
-                  <label class="role-pill">
-                    <input type="radio" name="role" value="Developer" checked />
-                    <span>Developer</span>
-                  </label>
-                  <label class="role-pill">
-                    <input type="radio" name="role" value="Designer" />
-                    <span>Designer</span>
-                  </label>
-                  <label class="role-pill">
-                    <input type="radio" name="role" value="Student" />
-                    <span>Student</span>
-                  </label>
-                  <label class="role-pill">
-                    <input type="radio" name="role" value="Founder" />
-                    <span>Founder</span>
-                  </label>
-                  <label class="role-pill">
-                    <input type="radio" name="role" value="Other" />
-                    <span>Other</span>
-                  </label>
-                </div>
-                <p class="field-error" id="roleError" role="alert"></p>
-              </div>
-
-              <button type="button" class="btn btn-primary btn-full" id="nextStepBtn">
-                <span>Continue to Account Setup</span>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-
-            <!-- Step 2: Account & Preferences -->
-            <div class="form-step" id="step2" data-step="2">
-              <div class="field-group">
-                <div class="label-row">
-                  <label for="username">Username <span class="req" aria-hidden="true">*</span></label>
-                  <span class="username-status" id="usernameStatus" aria-live="polite"></span>
-                </div>
-                <div class="input-wrap">
-                  <span class="input-prefix" aria-hidden="true">@</span>
-                  <input id="username" name="username" type="text" class="has-prefix" placeholder="aarav.dev" autocomplete="username" required maxlength="24" aria-describedby="usernameError" />
-                </div>
-                <p class="field-error" id="usernameError" role="alert"></p>
-              </div>
-
-              <div class="field-row">
-                <div class="field-group">
-                  <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
-                  <div class="input-wrap">
-                    <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <input id="password" name="password" type="password" class="has-trailing" placeholder="Create password" autocomplete="new-password" required aria-describedby="passwordError" />
-                    <button type="button" class="toggle-pw" data-target="password" aria-label="Show password">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    </button>
-                  </div>
-                  <p class="field-error" id="passwordError" role="alert"></p>
-                </div>
-
-                <div class="field-group">
-                  <label for="confirmPassword">Confirm password <span class="req" aria-hidden="true">*</span></label>
-                  <div class="input-wrap">
-                    <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    <input id="confirmPassword" name="confirmPassword" type="password" class="has-trailing" placeholder="Repeat password" autocomplete="new-password" required aria-describedby="confirmPasswordError" />
-                    <button type="button" class="toggle-pw" data-target="confirmPassword" aria-label="Show confirm password">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    </button>
-                  </div>
-                  <p class="field-error" id="confirmPasswordError" role="alert"></p>
-                </div>
-              </div>
-
-              <!-- Strength Meter -->
-              <div class="strength-box" aria-live="polite">
-                <div class="strength-bars" aria-hidden="true">
-                  <span class="s-bar" id="sBar1"></span>
-                  <span class="s-bar" id="sBar2"></span>
-                  <span class="s-bar" id="sBar3"></span>
-                  <span class="s-bar" id="sBar4"></span>
-                </div>
-                <div class="strength-meta">
-                  <span class="strength-text" id="strengthLabel">Password strength</span>
-                  <div class="req-chips">
-                    <span class="req-chip" id="reqLen">8+ chars</span>
-                    <span class="req-chip" id="reqUpper">A–Z</span>
-                    <span class="req-chip" id="reqLower">a–z</span>
-                    <span class="req-chip" id="reqNum">0–9</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interests -->
-              <div class="field-group">
-                <span class="label-text">Interests <span class="opt">Select any</span></span>
-                <div class="chips-wrap" role="group" aria-label="Interests">
-                  <label class="chip"><input type="checkbox" name="interests" value="Web Dev" /><span>Web Dev</span></label>
-                  <label class="chip"><input type="checkbox" name="interests" value="UI/UX Design" /><span>UI/UX Design</span></label>
-                  <label class="chip"><input type="checkbox" name="interests" value="AI &amp; ML" /><span>AI &amp; ML</span></label>
-                  <label class="chip"><input type="checkbox" name="interests" value="Cloud" /><span>Cloud</span></label>
-                  <label class="chip"><input type="checkbox" name="interests" value="Mobile Apps" /><span>Mobile Apps</span></label>
-                  <label class="chip"><input type="checkbox" name="interests" value="Open Source" /><span>Open Source</span></label>
-                  <label class="chip"><input type="checkbox" name="interests" value="Product" /><span>Product</span></label>
-                  <label class="chip"><input type="checkbox" name="interests" value="Security" /><span>Security</span></label>
-                </div>
-              </div>
-
-              <!-- Consents -->
-              <div class="consent-stack">
-                <label class="check-row">
-                  <input type="checkbox" id="termsAccepted" name="termsAccepted" required aria-describedby="termsError" />
-                  <span class="custom-check" aria-hidden="true"></span>
-                  <span class="check-text">I agree to the <a href="#terms" class="inline-link" id="termsLink">Terms of Service</a> and <a href="#privacy" class="inline-link" id="privacyLink">Privacy Policy</a> <span class="req">*</span></span>
-                </label>
-                <p class="field-error" id="termsError" role="alert"></p>
-
-                <label class="switch-row">
-                  <span class="switch-text">Send me occasional product updates &amp; event invites</span>
-                  <span class="switch-control">
-                    <input type="checkbox" id="newsletter" name="newsletter" checked />
-                    <span class="switch-slider" aria-hidden="true"></span>
-                  </span>
-                </label>
-              </div>
-
-              <div class="btn-row">
-                <button type="button" class="btn btn-secondary" id="prevStepBtn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-                  <span>Back</span>
-                </button>
-                <button type="submit" class="btn btn-primary flex-1" id="submitBtn">
-                  <span class="btn-label">Complete Registration</span>
-                  <span class="spinner hidden" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-          </form>
-        </section>
-
-        <!-- Success Confirmation / Digital Pass View -->
-        <section id="successCard" class="form-card success-card hidden" aria-live="polite" aria-labelledby="successHeading">
-          <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
-
-          <div class="success-icon-wrap" aria-hidden="true">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          </div>
-          <h2 id="successHeading">You&rsquo;re registered!</h2>
-          <p class="card-sub">Welcome to Aura. Here is your personal digital member pass.</p>
-
-          <div class="member-pass" id="memberPass">
-            <div class="pass-glow" aria-hidden="true"></div>
-            <div class="pass-top">
-              <span class="pass-brand">aura &middot; member pass</span>
-              <span class="pass-id" id="passId">AUR-000000</span>
-            </div>
-            <div class="pass-body">
-              <div class="pass-avatar" id="passAvatar" aria-hidden="true">A</div>
-              <div class="pass-identity">
-                <strong id="passName">Member Name</strong>
-                <span id="passUsername">@username</span>
-              </div>
-              <span class="pass-role" id="passRole">Developer</span>
-            </div>
-            <div class="pass-meta">
-              <div>
-                <span class="pass-k">Email</span>
-                <span class="pass-v" id="passEmail">email@example.com</span>
-              </div>
-              <div>
-                <span class="pass-k">Issued</span>
-                <span class="pass-v" id="passDate">Dec 30, 2026</span>
-              </div>
-            </div>
-            <div class="pass-interests" id="passInterests"></div>
-          </div>
-
-          <div class="btn-row">
-            <button type="button" class="btn btn-secondary" id="printPassBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-              <span>Print Pass</span>
-            </button>
-            <button type="button" class="btn btn-primary flex-1" id="registerAnotherBtn">
-              <span>Register Another</span>
-            </button>
-          </div>
-        </section>
-
-        <p class="footer-note">Protected with scrypt password hashing &middot; Hosted on Render</p>
-      </div>
-    </main>
-  </div>
-
-  <!-- Members Directory Slide-over Drawer -->
-  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
-  <aside class="drawer hidden" id="membersDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-    <div class="drawer-header">
+  <header class="site-header">
+    <div class="container header-inner">
       <div>
-        <h3 id="drawerTitle">Registered Members</h3>
-        <p class="drawer-sub">Live entries from the server API.</p>
+        <h1 class="site-title">Student Registration Form</h1>
+        <p class="site-subtitle">Academic Session 2026–27 &middot; Admission &amp; Enrollment Portal</p>
       </div>
-      <button type="button" class="icon-btn" id="closeMembersBtn" aria-label="Close members drawer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      <button type="button" class="link-btn" id="openRecordsBtn">
+        Submitted Forms (<span id="recordsCount">0</span>)
       </button>
     </div>
-    <div class="drawer-body" id="membersList"></div>
-  </aside>
+  </header>
 
-  <!-- Info Modal for Terms / Privacy -->
-  <div class="modal-backdrop hidden" id="infoModalBackdrop"></div>
-  <div class="modal hidden" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
-    <div class="modal-header">
-      <h3 id="infoModalTitle">Terms of Service</h3>
-      <button type="button" class="icon-btn" id="closeInfoModal" aria-label="Close dialog">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
+  <main class="container main-content">
+    <!-- Registration Form Card -->
+    <section id="formSection" class="paper">
+      <div class="form-intro">
+        <p>Please fill in all required fields marked with <span class="req">*</span> accurately. Keep your 10th and 12th mark sheet details ready before submitting.</p>
+      </div>
+
+      <div id="formAlert" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="studentForm" novalidate>
+        <!-- 1. Personal Details -->
+        <fieldset class="section">
+          <legend>1. Personal Details</legend>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="firstName">First Name <span class="req">*</span></label>
+              <input id="firstName" name="firstName" type="text" required maxlength="50" autocomplete="given-name" />
+              <span class="err" id="err-firstName"></span>
+            </div>
+            <div class="field">
+              <label for="middleName">Middle Name</label>
+              <input id="middleName" name="middleName" type="text" maxlength="50" autocomplete="additional-name" />
+              <span class="err" id="err-middleName"></span>
+            </div>
+            <div class="field">
+              <label for="lastName">Last Name <span class="req">*</span></label>
+              <input id="lastName" name="lastName" type="text" required maxlength="50" autocomplete="family-name" />
+              <span class="err" id="err-lastName"></span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="dob">Date of Birth <span class="req">*</span></label>
+              <input id="dob" name="dob" type="date" required autocomplete="bday" />
+              <span class="err" id="err-dob"></span>
+            </div>
+            <div class="field">
+              <label for="gender">Gender <span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">-- Select --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+              <span class="err" id="err-gender"></span>
+            </div>
+            <div class="field">
+              <label for="bloodGroup">Blood Group</label>
+              <select id="bloodGroup" name="bloodGroup">
+                <option value="">-- Select --</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+              <span class="err" id="err-bloodGroup"></span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="category">Category <span class="req">*</span></label>
+              <select id="category" name="category" required>
+                <option value="General">General</option>
+                <option value="OBC">OBC</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+                <option value="EWS">EWS</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="err" id="err-category"></span>
+            </div>
+            <div class="field">
+              <label for="nationality">Nationality <span class="req">*</span></label>
+              <input id="nationality" name="nationality" type="text" value="Indian" required maxlength="50" />
+              <span class="err" id="err-nationality"></span>
+            </div>
+            <div class="field">
+              <label for="idNumber">Aadhaar / Govt. ID No.</label>
+              <input id="idNumber" name="idNumber" type="text" placeholder="Optional" maxlength="30" />
+              <span class="err" id="err-idNumber"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. Contact & Address -->
+        <fieldset class="section">
+          <legend>2. Contact &amp; Address</legend>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="email">Student Email <span class="req">*</span></label>
+              <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="name@example.com" />
+              <span class="err" id="err-email"></span>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile Number <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="+91 9876543210" />
+              <span class="err" id="err-phone"></span>
+            </div>
+            <div class="field">
+              <label for="altPhone">Alternate Phone</label>
+              <input id="altPhone" name="altPhone" type="tel" maxlength="20" placeholder="Optional" />
+              <span class="err" id="err-altPhone"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="address">Full Residential Address <span class="req">*</span></label>
+            <textarea id="address" name="address" rows="2" required maxlength="250" autocomplete="street-address" placeholder="House no., street, locality, landmark"></textarea>
+            <span class="err" id="err-address"></span>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="city">City / District <span class="req">*</span></label>
+              <input id="city" name="city" type="text" required maxlength="60" autocomplete="address-level2" />
+              <span class="err" id="err-city"></span>
+            </div>
+            <div class="field">
+              <label for="state">State <span class="req">*</span></label>
+              <input id="state" name="state" type="text" required maxlength="60" autocomplete="address-level1" />
+              <span class="err" id="err-state"></span>
+            </div>
+            <div class="field">
+              <label for="pinCode">PIN / Postal Code <span class="req">*</span></label>
+              <input id="pinCode" name="pinCode" type="text" inputmode="numeric" required maxlength="10" autocomplete="postal-code" />
+              <span class="err" id="err-pinCode"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 3. Academic Information -->
+        <fieldset class="section">
+          <legend>3. Academic Information</legend>
+
+          <div class="field">
+            <label for="institute">College / University / School Name <span class="req">*</span></label>
+            <input id="institute" name="institute" type="text" required maxlength="120" />
+            <span class="err" id="err-institute"></span>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="course">Course / Program <span class="req">*</span></label>
+              <select id="course" name="course" required>
+                <option value="">-- Select --</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Sc">B.Sc</option>
+                <option value="BBA">BBA</option>
+                <option value="B.Com">B.Com</option>
+                <option value="B.A">B.A</option>
+                <option value="M.Tech">M.Tech</option>
+                <option value="MCA">MCA</option>
+                <option value="M.Sc">M.Sc</option>
+                <option value="MBA">MBA</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="err" id="err-course"></span>
+            </div>
+            <div class="field">
+              <label for="branch">Branch / Specialization <span class="req">*</span></label>
+              <input id="branch" name="branch" type="text" required maxlength="80" placeholder="e.g. Computer Science" />
+              <span class="err" id="err-branch"></span>
+            </div>
+            <div class="field">
+              <label for="semester">Current Semester <span class="req">*</span></label>
+              <select id="semester" name="semester" required>
+                <option value="">-- Select --</option>
+                <option value="1st Semester">1st Semester</option>
+                <option value="2nd Semester">2nd Semester</option>
+                <option value="3rd Semester">3rd Semester</option>
+                <option value="4th Semester">4th Semester</option>
+                <option value="5th Semester">5th Semester</option>
+                <option value="6th Semester">6th Semester</option>
+                <option value="7th Semester">7th Semester</option>
+                <option value="8th Semester">8th Semester</option>
+              </select>
+              <span class="err" id="err-semester"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="rollNumber">Roll / Enrollment Number</label>
+              <input id="rollNumber" name="rollNumber" type="text" maxlength="40" placeholder="If already allotted" />
+              <span class="err" id="err-rollNumber"></span>
+            </div>
+            <div class="field">
+              <label for="admissionMode">Admission Mode <span class="req">*</span></label>
+              <select id="admissionMode" name="admissionMode" required>
+                <option value="Regular">Regular</option>
+                <option value="Lateral Entry">Lateral Entry</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Management">Management</option>
+                <option value="Scholarship">Scholarship</option>
+              </select>
+              <span class="err" id="err-admissionMode"></span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="tenthBoard">10th Board <span class="req">*</span></label>
+              <input id="tenthBoard" name="tenthBoard" type="text" required maxlength="60" placeholder="e.g. CBSE / ICSE / State" />
+              <span class="err" id="err-tenthBoard"></span>
+            </div>
+            <div class="field">
+              <label for="tenthScore">10th Percentage / CGPA <span class="req">*</span></label>
+              <input id="tenthScore" name="tenthScore" type="text" required maxlength="15" placeholder="e.g. 88.4% or 9.1" />
+              <span class="err" id="err-tenthScore"></span>
+            </div>
+            <div class="field">
+              <label for="passingYear">12th Passing Year <span class="req">*</span></label>
+              <input id="passingYear" name="passingYear" type="text" inputmode="numeric" required maxlength="4" placeholder="e.g. 2025" />
+              <span class="err" id="err-passingYear"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="twelfthBoard">12th / Diploma Board <span class="req">*</span></label>
+              <input id="twelfthBoard" name="twelfthBoard" type="text" required maxlength="60" placeholder="e.g. CBSE / State Board" />
+              <span class="err" id="err-twelfthBoard"></span>
+            </div>
+            <div class="field">
+              <label for="twelfthScore">12th / Diploma Percentage / CGPA <span class="req">*</span></label>
+              <input id="twelfthScore" name="twelfthScore" type="text" required maxlength="15" placeholder="e.g. 84.2% or 8.6" />
+              <span class="err" id="err-twelfthScore"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 4. Parent / Guardian Details -->
+        <fieldset class="section">
+          <legend>4. Parent / Guardian Details</legend>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="guardianName">Father's / Guardian's Name <span class="req">*</span></label>
+              <input id="guardianName" name="guardianName" type="text" required maxlength="80" />
+              <span class="err" id="err-guardianName"></span>
+            </div>
+            <div class="field">
+              <label for="guardianOccupation">Occupation</label>
+              <input id="guardianOccupation" name="guardianOccupation" type="text" maxlength="60" placeholder="Optional" />
+              <span class="err" id="err-guardianOccupation"></span>
+            </div>
+            <div class="field">
+              <label for="motherName">Mother's Name</label>
+              <input id="motherName" name="motherName" type="text" maxlength="80" placeholder="Optional" />
+              <span class="err" id="err-motherName"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="guardianPhone">Emergency / Guardian Phone <span class="req">*</span></label>
+              <input id="guardianPhone" name="guardianPhone" type="tel" required maxlength="20" placeholder="+91 9876543210" />
+              <span class="err" id="err-guardianPhone"></span>
+            </div>
+            <div class="field">
+              <label for="guardianEmail">Guardian Email</label>
+              <input id="guardianEmail" name="guardianEmail" type="email" maxlength="120" placeholder="Optional" />
+              <span class="err" id="err-guardianEmail"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 5. Campus Preferences & Additional Info -->
+        <fieldset class="section">
+          <legend>5. Campus Preferences &amp; Declaration</legend>
+
+          <div class="grid-2">
+            <div class="field">
+              <span class="label-text">Accommodation <span class="req">*</span></span>
+              <div class="inline-options">
+                <label class="option-item">
+                  <input type="radio" name="accommodation" value="Day Scholar" checked />
+                  <span>Day Scholar</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="accommodation" value="Hostel" />
+                  <span>Hostel Required</span>
+                </label>
+              </div>
+              <span class="err" id="err-accommodation"></span>
+            </div>
+
+            <div class="field">
+              <span class="label-text">College Bus / Transport Needed? <span class="req">*</span></span>
+              <div class="inline-options">
+                <label class="option-item">
+                  <input type="radio" name="transport" value="No" checked />
+                  <span>No</span>
+                </label>
+                <label class="option-item">
+                  <input type="radio" name="transport" value="Yes" />
+                  <span>Yes</span>
+                </label>
+              </div>
+              <span class="err" id="err-transport"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label-text">Extra-Curricular Activities / Clubs (optional)</span>
+            <div class="check-grid">
+              <label class="option-item"><input type="checkbox" name="activities" value="Coding Club" /><span>Coding Club</span></label>
+              <label class="option-item"><input type="checkbox" name="activities" value="Sports" /><span>Sports</span></label>
+              <label class="option-item"><input type="checkbox" name="activities" value="Music &amp; Dance" /><span>Music &amp; Dance</span></label>
+              <label class="option-item"><input type="checkbox" name="activities" value="Debate" /><span>Debate</span></label>
+              <label class="option-item"><input type="checkbox" name="activities" value="Robotics" /><span>Robotics</span></label>
+              <label class="option-item"><input type="checkbox" name="activities" value="Photography" /><span>Photography</span></label>
+              <label class="option-item"><input type="checkbox" name="activities" value="NSS / Volunteering" /><span>NSS / Volunteering</span></label>
+              <label class="option-item"><input type="checkbox" name="activities" value="Drama" /><span>Drama</span></label>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="medicalNotes">Medical Conditions / Allergies</label>
+              <textarea id="medicalNotes" name="medicalNotes" rows="2" maxlength="300" placeholder="Leave blank if none"></textarea>
+            </div>
+            <div class="field">
+              <label for="bio">Brief Introduction / Career Goal</label>
+              <textarea id="bio" name="bio" rows="2" maxlength="400" placeholder="Optional"></textarea>
+            </div>
+          </div>
+
+          <div class="declaration-box">
+            <label class="option-item align-top">
+              <input type="checkbox" id="declaration" name="declaration" required />
+              <span>I hereby declare that all the information provided above is true and complete to the best of my knowledge. I understand that any false information may result in cancellation of my registration. <span class="req">*</span></span>
+            </label>
+            <span class="err" id="err-declaration"></span>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Submit Registration</button>
+          <button type="reset" class="btn btn-secondary" id="resetBtn">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Confirmation Receipt -->
+    <section id="receiptSection" class="paper hidden" aria-live="polite">
+      <div class="receipt-banner">
+        <h2>Registration Submitted Successfully</h2>
+        <p>Please save or print this acknowledgement slip for your records.</p>
+      </div>
+
+      <div id="receiptContent" class="receipt-body">
+        <div class="receipt-meta">
+          <div><span class="meta-label">Application ID</span><strong id="rec-id">—</strong></div>
+          <div><span class="meta-label">Submitted On</span><strong id="rec-date">—</strong></div>
+          <div><span class="meta-label">Status</span><strong class="status-ok">Received</strong></div>
+        </div>
+
+        <table class="summary-table" id="receiptTable">
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="form-actions no-print">
+        <button type="button" class="btn btn-primary" id="printBtn">Print Acknowledgement</button>
+        <button type="button" class="btn btn-secondary" id="newFormBtn">Register Another Student</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Student Registration Portal &middot; Keep your Application ID safe for future reference.</p>
     </div>
-    <p class="modal-body" id="infoModalBody"></p>
+  </footer>
+
+  <!-- Submitted Forms Modal -->
+  <div class="modal-backdrop hidden" id="recordsBackdrop"></div>
+  <div class="modal hidden" id="recordsModal" role="dialog" aria-modal="true" aria-labelledby="recordsTitle">
+    <div class="modal-head">
+      <h2 id="recordsTitle">Submitted Registrations</h2>
+      <button type="button" class="close-btn" id="closeRecordsBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-toolbar">
+      <input type="search" id="searchInput" placeholder="Search by name, email, roll no., or course..." />
+    </div>
+    <div class="table-wrap">
+      <table class="records-table">
+        <thead>
+          <tr>
+            <th>App. ID</th>
+            <th>Student Name</th>
+            <th>Course &amp; Branch</th>
+            <th>Sem</th>
+            <th>Email / Phone</th>
+            <th>City</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <script src="/app.js"></script>
